@@ -7,6 +7,15 @@ const EXAMPLES = [
   "Do you have mobile SIM plans?",
 ];
 
+// Built into Chrome and Edge; missing or unreliable in some other browsers.
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+const VOICE_ERRORS = {
+  "not-allowed": "Microphone is blocked. Allow it in your browser settings.",
+  "no-speech": "I didn't hear anything. Please try again.",
+  "audio-capture": "No microphone found.",
+};
+
 const LABELS = {
   answered: "Answered from help centre",
   partial: "Partly answered",
@@ -37,6 +46,30 @@ export default function App() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const end = useRef(null);
+  const [listening, setListening] = useState(false);
+  const [voiceError, setVoiceError] = useState("");
+  const recognition = useRef(null);
+
+  useEffect(() => () => recognition.current?.abort(), []);
+
+  // Speech only fills the box, so the customer can correct it before sending.
+  function toggleVoice() {
+    if (listening) return recognition.current?.stop();
+    const session = new Recognition();
+    session.lang = "en-IN";
+    session.interimResults = true;
+    session.onresult = (event) => {
+      const heard = Array.from(event.results, (result) => result[0].transcript).join("");
+      setText(heard.slice(0, 500));
+    };
+    session.onerror = (event) =>
+      setVoiceError(VOICE_ERRORS[event.error] || "Voice input isn't working here. Please type.");
+    session.onend = () => setListening(false);
+    recognition.current = session;
+    setVoiceError("");
+    setListening(true);
+    session.start();
+  }
 
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: "smooth" });
@@ -45,6 +78,8 @@ export default function App() {
   async function ask(question) {
     const clean = question.trim();
     if (!clean || busy) return;
+    recognition.current?.abort(); // stop late speech results refilling the box
+    setVoiceError("");
     setMessages((list) => [...list, { from: "user", text: clean }]);
     setText("");
     setBusy(true);
@@ -92,14 +127,27 @@ export default function App() {
         <div ref={end} />
       </section>
 
+      {voiceError && <p className="voice-error" role="alert">{voiceError}</p>}
+
       <form onSubmit={(event) => { event.preventDefault(); ask(text); }}>
         <input
           value={text}
           onChange={(event) => setText(event.target.value)}
-          placeholder="Type your question"
+          placeholder={listening ? "Listening…" : "Type your question"}
           aria-label="Your question"
           maxLength={500}
         />
+        {Recognition && (
+          <button
+            type="button"
+            className={listening ? "mic on" : "mic"}
+            onClick={toggleVoice}
+            aria-label={listening ? "Stop listening" : "Speak your question"}
+            aria-pressed={listening}
+          >
+            {listening ? "⏹" : "🎤"}
+          </button>
+        )}
         <button disabled={busy || !text.trim()}>Send</button>
       </form>
     </main>

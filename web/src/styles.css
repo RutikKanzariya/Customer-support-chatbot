@@ -28,3 +28,6 @@ form { display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid #e3e8e
 input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid #cfd8e3; border-radius: 10px; font-size: 16px; }
 form button { background: #0f4c5c; color: #fff; border: 0; border-radius: 10px; padding: 0 22px; font-weight: 600; cursor: pointer; }
 form button:disabled { opacity: .5; cursor: default; }
+form button.mic { background: #e8f1f3; color: #0f4c5c; padding: 0 16px; font-size: 18px; }
+form button.mic.on { background: #c0392b; color: #fff; }
+.voice-error { margin: 0; padding: 6px 20px; font-size: 13px; color: #9b1c1c; }
