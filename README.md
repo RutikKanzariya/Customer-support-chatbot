@@ -2,7 +2,11 @@
 
 Answers customer questions from the help articles, shows the source article, says
 "I don't know" when it should, and refuses to make promises.
-Python 3.8+, standard library only.
+Python 3.8+ backend (standard library only) with a React chat page.
+
+**Live demo:** https://customer-support-chatbot-ziwd.onrender.com/
+
+The demo runs on a free plan, so the first visit after a quiet period can be slow.
 
 ## Run with AI (the real bot)
 
