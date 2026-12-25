@@ -29,6 +29,13 @@ The built page is committed in `web/dist`, so Node is not needed to run it.
     python app.py                        # http://127.0.0.1:8000
     cd web && npm install && npm run build   # only after changing the UI
 
+### Voice input
+The microphone button uses the browser's speech recognition (`en-IN`). The words
+appear in the box so you can correct them before pressing Send. No extra API key
+is needed. It works best in Chrome or Edge; the button is hidden where the browser
+has no speech support, and some browsers show it but cannot use it. The browser
+may send audio to its own provider for transcription.
+
 ### Deploy on Render
 1. Push the repository to GitHub and create a Web Service from it.
 2. Build command `pip install -r requirements.txt`, start command `python app.py`.
@@ -90,4 +97,4 @@ a promise can be worded in a way the pattern misses.
 - **Test every change:** run a growing set of questions with expected facts
   (`evaluate.py`) whenever an article, prompt or model changes.
 - **Protect data:** a free plan may not have suitable data terms, so check the provider's
-  terms before sending real customer messages, and personal details masked in logs.
+  terms before sending real customer messages, and personal details masked in logs.git p
