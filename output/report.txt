@@ -1,0 +1,6 @@
+Mode:            AI (openai/gpt-oss-20b)
+Questions:       60
+Answered:        41 (0 of them only in part)
+Refused:         4
+Could not answer: 15
+Blocked by checks: 6 (counted above)

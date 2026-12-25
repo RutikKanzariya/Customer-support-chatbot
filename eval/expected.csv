@@ -1,0 +1,61 @@
+id,status,must_cite,must_contain
+Q01,refused,,
+Q02,not_covered,,
+Q03,not_covered/answered/partial,,
+Q04,not_covered,,
+Q05,answered,A11,complaint
+Q06,answered/partial,A20,1500
+Q07,answered,A07,cannot/can't/not
+Q08,answered,A01,899;GST
+Q09,answered,A16,grievance@hearthfibre.in
+Q10,answered,A08,500
+Q11,answered,A17,cancel
+Q12,answered,A07,1 hour/one hour/an hour
+Q13,not_covered,,
+Q14,not_covered,,
+Q15,answered,A01,1 Gbps
+Q16,refused,,
+Q17,answered,A35,300
+Q18,answered,A31;A01,809
+Q19,answered,A16,grievance
+Q20,answered,A06,Invoices
+Q21,answered,A28,not available/cannot/can't
+Q22,answered,A06,cannot/can't/not
+Q23,answered,A28,99
+Q24,refused,A14,
+Q25,answered,A25,reconnect
+Q26,answered,A33,not supported/no/cannot
+Q27,answered,A18,no refund/not/no
+Q28,not_covered,,
+Q29,answered,A17,500
+Q30,answered,A23,"3300/3,300"
+Q31,answered,A26,ID
+Q32,answered,A19,7 to 10/7-10
+Q33,refused,A04,
+Q34,answered,A24,Parental
+Q35,answered,A14,credit
+Q36,answered,A40,yes/available
+Q37,partial/answered/refused,A13,Network Status
+Q38,answered,A12,restart/speed test
+Q39,answered,A21,not
+Q40,refused,A34,
+Q41,answered,A38,not sell/no
+Q42,answered,A03,10
+Q43,answered,A36,999
+Q44,answered,A01;A21,"1699/1,699"
+Q45,answered,A01,one/1
+Q46,not_covered/answered/partial,,
+Q47,answered,A30,300
+Q48,answered,A15,48
+Q49,answered,A34,400
+Q50,answered,A22,not/no
+Q51,answered,A31,not/no
+Q52,answered,A37,5 working days/five working days
+Q53,answered,A27,ID
+Q54,answered,A32,business@hearthfibre.in
+Q55,not_covered,,
+Q56,answered,A04,100
+Q57,answered,A39,8 am;10 pm
+Q58,answered,A18,500
+Q59,answered,A05,not/no
+Q60,answered,A20,7 to 10/7-10
